@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iron Hub Gym Panamá — Web Externa de Prueba</title>
+    <!-- Estilos intencionalmente distintos (fondo blanco, fuente serif, colores azules)
+         para demostrar que el Shadow DOM de FUEL CLUB no se rompe ni rompe la web anfitriona -->
+    <style>
+      body {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        background: #f5f7fb;
+        color: #10203a;
+      }
+      header {
+        background: #0f2952;
+        color: #ffffff;
+        padding: 20px 32px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      main {
+        max-width: 1100px;
+        margin: 36px auto;
+        padding: 0 20px;
+      }
+      .banner {
+        background: #ffffff;
+        border: 2px solid #d7e2f2;
+        border-radius: 12px;
+        padding: 24px;
+        margin-bottom: 28px;
+      }
+      button {
+        background: red !important;
+        color: yellow !important;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>IRON HUB GYM PANAMÁ (WEB EXTERNA)</strong>
+      <span>Membresías · Clases · Suplementos Aliados</span>
+    </header>
+
+    <main>
+      <section class="banner">
+        <h1>Suplementos Recomendados para Nuestros Miembros</h1>
+        <p>
+          Esta página simula un sitio web completamente externo (incluso tiene reglas CSS
+          agresivas como <code>button &#123; background: red !important &#125;</code>).
+          Abajo se carga el catálogo oficial de <strong>FUEL CLUB</strong> en tiempo real
+          usando solo 2 líneas de código:
+        </p>
+      </section>
+
+      <!-- Integración real de FUEL CLUB (asegúrate de tener corriendo `npm run dev` en localhost:3000) -->
+      <script src="http://localhost:3000/embed/catalog.js" async></script>
+      <fuel-club-catalog
+        category="all"
+        theme="dark"
+        limit="8"
+        ref="iron-hub-pty"
+        title="FUEL CLUB × Iron Hub Panamá"
+      ></fuel-club-catalog>
+    </main>
+  </body>
+</html>
