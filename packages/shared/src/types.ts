@@ -30,10 +30,18 @@ export interface ProductSpec {
   value: string;
 }
 
+export type FulfillmentMode = 'direct' | 'fulfillment' | 'both';
+
+export type ProductApprovalStatus = 'aprobado' | 'pendiente' | 'rechazado';
+
 export interface Product {
   id: string;
   slug: string;
   sku: string;
+  vendorId?: string;
+  vendorName?: string;
+  approvalStatus?: ProductApprovalStatus;
+  approvalNotes?: string;
   name: string;
   brand: string;
   category: ProductCategory;
@@ -80,4 +88,61 @@ export interface PanamaShippingOption {
   eta: string;
   priceUsd: number;
   freeOverUsd?: number;
+}
+
+export type UserRole = 'admin' | 'vendedor' | 'cliente';
+
+export interface UserProfile {
+  id: string;
+  email: string;
+  fullName: string;
+  phone: string;
+  role: UserRole;
+  isActive: boolean;
+  fitnessGoal: FitnessGoal;
+  city: string;
+  shippingAddress: string;
+  referralCode?: string;
+  /** Comisión (%) que FUEL CLUB cobra al vendedor por cada venta */
+  commissionRate: number;
+  fulfillmentMode: FulfillmentMode;
+  autoApproveProducts: boolean;
+  gymOrBrand?: string;
+  createdAt: string;
+}
+
+export interface MarketplaceSettings {
+  defaultCommissionRate: number;
+  allowDirectShipping: boolean;
+  allowHubFulfillment: boolean;
+  requireProductApproval: boolean;
+}
+
+export type OrderStatus =
+  | 'pendiente'
+  | 'pagado'
+  | 'en_camino'
+  | 'entregado'
+  | 'cancelado';
+
+export type PaymentMethod = 'yappy' | 'ach' | 'tarjeta' | 'whatsapp';
+
+export interface OrderSummary {
+  id: string;
+  orderNumber: string;
+  customerId: string;
+  customerName: string;
+  customerEmail: string;
+  vendorId?: string;
+  referralCode?: string;
+  fulfillmentMode?: FulfillmentMode;
+  status: OrderStatus;
+  paymentMethod: PaymentMethod;
+  shippingZone: string;
+  totalUsd: number;
+  platformFeeRate: number;
+  platformFeeUsd: number;
+  vendorNetUsd: number;
+  itemsSummary: string;
+  createdAt: string;
 }

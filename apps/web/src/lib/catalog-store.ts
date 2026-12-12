@@ -60,8 +60,24 @@ export function slugify(input: string): string {
     .slice(0, 64);
 }
 
-export function getAllProducts(): Product[] {
-  return loadFromDiskOrSeed();
+export function getAllProducts(options?: {
+  includeUnapproved?: boolean;
+}): Product[] {
+  const all = loadFromDiskOrSeed();
+  if (options?.includeUnapproved) {
+    return all;
+  }
+  return all.filter(
+    (p) => p.approvalStatus !== 'pendiente' && p.approvalStatus !== 'rechazado',
+  );
+}
+
+export function getProductsByVendor(vendorId: string): Product[] {
+  return loadFromDiskOrSeed().filter((p) => p.vendorId === vendorId);
+}
+
+export function getPendingVendorProducts(): Product[] {
+  return loadFromDiskOrSeed().filter((p) => p.approvalStatus === 'pendiente');
 }
 
 export function getProductBySlug(slug: string): Product | undefined {

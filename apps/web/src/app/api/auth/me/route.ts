@@ -1,13 +1,14 @@
 import { NextResponse } from 'next/server';
-import { DEMO_ADMIN, getAdminSession } from '@/lib/auth';
+import { getCurrentUser } from '@/lib/auth';
+import { isSupabaseConfigured } from '@/lib/supabase/config';
+
+export const dynamic = 'force-dynamic';
 
 export async function GET(): Promise<NextResponse> {
-  const session = await getAdminSession();
-  if (!session) {
-    return NextResponse.json({ authenticated: false, user: null });
-  }
+  const user = await getCurrentUser();
   return NextResponse.json({
-    authenticated: true,
-    user: { email: session.email, name: DEMO_ADMIN.name },
+    authenticated: Boolean(user),
+    user,
+    supabaseConfigured: isSupabaseConfigured(),
   });
 }

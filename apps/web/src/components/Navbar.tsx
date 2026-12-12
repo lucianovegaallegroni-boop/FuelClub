@@ -1,32 +1,47 @@
 'use client';
 
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
 import {
+  Briefcase,
   Code2,
   Flame,
   Home,
   LayoutGrid,
+  LogIn,
   ShieldCheck,
   ShoppingBag,
+  User,
   X,
 } from 'lucide-react';
+import type { UserProfile } from '@fuel-club/shared';
 import { useStore } from '@/context/StoreContext';
 
-const NAV_ITEMS = [
+const BASE_NAV_ITEMS = [
   { href: '/', label: 'Inicio', mobileLabel: 'Inicio', icon: Home },
   { href: '/catalogo', label: 'Catálogo', mobileLabel: 'Catálogo', icon: LayoutGrid },
   { href: '/combos', label: 'Combos', mobileLabel: 'Combos', icon: Flame },
   { href: '/embed', label: 'API / Embed', mobileLabel: 'API', icon: Code2 },
-  { href: '/admin', label: 'Admin', mobileLabel: 'Admin', icon: ShieldCheck },
 ] as const;
 
 function isRouteActive(pathname: string, href: string): boolean {
   if (href === '/') return pathname === '/';
   if (href === '/embed') return pathname.startsWith('/embed');
-  if (href === '/admin')
-    return pathname.startsWith('/admin') || pathname.startsWith('/login');
+  if (
+    href === '/admin' ||
+    href === '/vendedor' ||
+    href === '/cuenta' ||
+    href === '/login'
+  ) {
+    return (
+      pathname.startsWith('/admin') ||
+      pathname.startsWith('/vendedor') ||
+      pathname.startsWith('/cuenta') ||
+      pathname.startsWith('/login')
+    );
+  }
   if (href === '/catalogo')
     return pathname.startsWith('/catalogo') || pathname.startsWith('/producto');
   return pathname.startsWith(href);
@@ -35,6 +50,69 @@ function isRouteActive(pathname: string, href: string): boolean {
 export function Navbar() {
   const pathname = usePathname();
   const { totalItems, openCart, referralCode, clearReferral } = useStore();
+  const [user, setUser] = useState<UserProfile | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    const loadSession = async () => {
+      try {
+        const res = await fetch('/api/auth/me', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = (await res.json()) as {
+          authenticated: boolean;
+          user: UserProfile | null;
+        };
+        if (!cancelled) {
+          setUser(data.authenticated ? data.user : null);
+        }
+      } catch {
+        // Ignore transient fetch errors
+      }
+    };
+
+    void loadSession();
+    const onAuthChanged = () => {
+      void loadSession();
+    };
+    window.addEventListener('fc-auth-changed', onAuthChanged);
+    return () => {
+      cancelled = true;
+      window.removeEventListener('fc-auth-changed', onAuthChanged);
+    };
+  }, [pathname]);
+
+  const navItems = useMemo(() => {
+    const accountItem =
+      user?.role === 'admin'
+        ? {
+            href: '/admin',
+            label: 'Admin',
+            mobileLabel: 'Admin',
+            icon: ShieldCheck,
+          }
+        : user?.role === 'vendedor'
+          ? {
+              href: '/vendedor',
+              label: 'Vendedor',
+              mobileLabel: 'Vendedor',
+              icon: Briefcase,
+            }
+          : user?.role === 'cliente'
+            ? {
+                href: '/cuenta',
+                label: 'Mi Cuenta',
+                mobileLabel: 'Cuenta',
+                icon: User,
+              }
+            : {
+                href: '/login',
+                label: 'Entrar',
+                mobileLabel: 'Entrar',
+                icon: LogIn,
+              };
+
+    return [...BASE_NAV_ITEMS, accountItem];
+  }, [user]);
 
   return (
     <>
@@ -60,7 +138,7 @@ export function Navbar() {
             aria-label="Navegación principal"
             className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] p-1 md:flex"
           >
-            {NAV_ITEMS.map((item) => {
+            {navItems.map((item) => {
               const active = isRouteActive(pathname, item.href);
               const Icon = item.icon;
               return (
@@ -93,9 +171,24 @@ export function Navbar() {
 
           {/* Right Fixed Controls */}
           <div className="flex shrink-0 items-center gap-2">
-            <span className="ios-glass-pill hidden items-center rounded-full px-3 py-1.5 font-mono text-[11px] text-ash lg:inline-flex">
-              PTY · USD
-            </span>
+            {user ? (
+              <Link
+                href={
+                  user.role === 'admin'
+                    ? '/admin'
+                    : user.role === 'vendedor'
+                      ? '/vendedor'
+                      : '/cuenta'
+                }
+                className="ios-glass-pill hidden items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[10px] font-bold uppercase text-volt hover:border-volt lg:inline-flex"
+              >
+                <span>{user.role}</span>
+              </Link>
+            ) : (
+              <span className="ios-glass-pill hidden items-center rounded-full px-3 py-1.5 font-mono text-[11px] text-ash lg:inline-flex">
+                PTY · USD
+              </span>
+            )}
 
             <motion.button
               type="button"
@@ -147,7 +240,7 @@ export function Navbar() {
         className="fixed bottom-3.5 left-1/2 z-40 w-[calc(100%-24px)] max-w-md -translate-x-1/2 md:hidden"
       >
         <div className="ios-glass-strong grid grid-cols-5 items-center gap-1 rounded-[28px] p-1.5">
-          {NAV_ITEMS.map((item) => {
+          {navItems.map((item) => {
             const active = isRouteActive(pathname, item.href);
             const Icon = item.icon;
             return (

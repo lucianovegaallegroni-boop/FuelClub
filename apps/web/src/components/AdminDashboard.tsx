@@ -12,12 +12,14 @@ import {
   Minus,
   Package,
   Pencil,
+  Percent,
   Plus,
   RotateCcw,
   Search,
   Sparkles,
   Star,
   Trash2,
+  Users,
   X,
 } from 'lucide-react';
 import {
@@ -25,15 +27,26 @@ import {
   GOAL_LABELS,
   formatUsd,
   type FitnessGoal,
+  type MarketplaceSettings,
+  type OrderSummary,
   type Product,
   type ProductCategory,
+  type UserProfile,
   type VisualStyle,
 } from '@fuel-club/shared';
+import { AdminMarketplacePanel } from './AdminMarketplacePanel';
+import { AdminUsersPanel } from './AdminUsersPanel';
 
 interface AdminDashboardProps {
   initialProducts: Product[];
+  initialUsers: UserProfile[];
+  initialOrders: OrderSummary[];
+  initialMarketplaceSettings: MarketplaceSettings;
   adminEmail: string;
+  currentUserId: string;
 }
+
+type AdminSection = 'catalog' | 'marketplace' | 'users';
 
 type AdminTab = 'all' | ProductCategory;
 
@@ -155,10 +168,16 @@ function productToEditor(product: Product): EditorState {
 
 export function AdminDashboard({
   initialProducts,
+  initialUsers,
+  initialOrders,
+  initialMarketplaceSettings,
   adminEmail,
+  currentUserId,
 }: AdminDashboardProps) {
   const router = useRouter();
+  const [section, setSection] = useState<AdminSection>('catalog');
   const [products, setProducts] = useState<Product[]>(initialProducts);
+  const [users, setUsers] = useState<UserProfile[]>(initialUsers);
   const [tab, setTab] = useState<AdminTab>('all');
   const [query, setQuery] = useState('');
   const [editor, setEditor] = useState<EditorState | null>(null);
@@ -197,6 +216,7 @@ export function AdminDashboard({
 
   const handleLogout = async () => {
     await fetch('/api/auth/logout', { method: 'POST' });
+    window.dispatchEvent(new Event('fc-auth-changed'));
     router.push('/login');
     router.refresh();
   };
@@ -379,44 +399,55 @@ export function AdminDashboard({
               ADMIN ACTIVO · {adminEmail}
             </span>
             <h1 className="mt-2.5 font-display text-2xl font-bold tracking-tight text-bone sm:text-4xl">
-              Panel de Catálogo &amp; Combos
+              {section === 'catalog'
+                ? 'Panel de Catálogo & Combos'
+                : section === 'marketplace'
+                  ? 'Comisiones & Marketplace'
+                  : 'Gestión de Usuarios & Roles'}
             </h1>
             <p className="mt-1 text-xs text-ash sm:text-sm">
-              Los cambios se reflejan al instante en la tienda, la API pública y
-              el widget embebible.
+              {section === 'catalog'
+                ? 'Los cambios se reflejan al instante en la tienda, la API pública y el widget embebible.'
+                : section === 'marketplace'
+                  ? 'Edita la comisión por vendedor, aprueba productos nuevos y configura las opciones logísticas.'
+                  : 'Administra cuentas de Administradores, Vendedores y Clientes con sus áreas de acceso.'}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <motion.button
-              type="button"
-              whileTap={{ scale: 0.95 }}
-              onClick={() => setEditor(createEmptyEditor('suplementos'))}
-              className="ios-volt-glow inline-flex items-center gap-1.5 rounded-full bg-volt px-4 py-2.5 text-xs font-extrabold text-carbon"
-            >
-              <Plus className="h-4 w-4" />
-              Nuevo Producto
-            </motion.button>
+            {section === 'catalog' && (
+              <>
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.95 }}
+                  onClick={() => setEditor(createEmptyEditor('suplementos'))}
+                  className="ios-volt-glow inline-flex items-center gap-1.5 rounded-full bg-volt px-4 py-2.5 text-xs font-extrabold text-carbon"
+                >
+                  <Plus className="h-4 w-4" />
+                  Nuevo Producto
+                </motion.button>
 
-            <motion.button
-              type="button"
-              whileTap={{ scale: 0.95 }}
-              onClick={() => setEditor(createEmptyEditor('combos'))}
-              className="ios-glass-pill inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-bold text-bone hover:border-signal hover:text-volt"
-            >
-              <Flame className="h-3.5 w-3.5 text-signal" />
-              Nuevo Combo
-            </motion.button>
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.95 }}
+                  onClick={() => setEditor(createEmptyEditor('combos'))}
+                  className="ios-glass-pill inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-bold text-bone hover:border-signal hover:text-volt"
+                >
+                  <Flame className="h-3.5 w-3.5 text-signal" />
+                  Nuevo Combo
+                </motion.button>
 
-            <button
-              type="button"
-              onClick={handleResetDemo}
-              title="Restaurar datos demo"
-              className="ios-glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-2.5 font-mono text-[11px] font-bold text-ash hover:border-white/30 hover:text-bone"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Restaurar</span>
-            </button>
+                <button
+                  type="button"
+                  onClick={handleResetDemo}
+                  title="Restaurar datos demo"
+                  className="ios-glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-2.5 font-mono text-[11px] font-bold text-ash hover:border-white/30 hover:text-bone"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Restaurar</span>
+                </button>
+              </>
+            )}
 
             <button
               type="button"
@@ -428,7 +459,79 @@ export function AdminDashboard({
             </button>
           </div>
         </div>
+
+        {/* Admin Section Switcher + Role Area Previews */}
+        <div className="relative mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+          <div className="inline-flex max-w-full overflow-x-auto rounded-full border border-white/10 bg-black/40 p-1">
+            {[
+              { id: 'catalog' as const, label: 'Catálogo & Combos', icon: Package },
+              {
+                id: 'marketplace' as const,
+                label: 'Comisiones & Marketplace',
+                icon: Percent,
+              },
+              { id: 'users' as const, label: 'Usuarios & Roles', icon: Users },
+            ].map((item) => {
+              const active = section === item.id;
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setSection(item.id)}
+                  className={`relative inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-colors ${
+                    active ? 'text-carbon' : 'text-ash hover:text-bone'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="admin-section-pill"
+                      className="ios-volt-glow absolute inset-0 rounded-full bg-volt"
+                    />
+                  )}
+                  <Icon className="relative z-10 h-3.5 w-3.5" />
+                  <span className="relative z-10">{item.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 font-mono text-[10px]">
+            <span className="text-ash">VER ÁREAS:</span>
+            <Link
+              href="/vendedor"
+              className="ios-glass-pill rounded-full px-3 py-1 font-bold text-sky-300 hover:border-sky-300"
+            >
+              Portal Vendedor →
+            </Link>
+            <Link
+              href="/cuenta"
+              className="ios-glass-pill rounded-full px-3 py-1 font-bold text-bone hover:border-volt"
+            >
+              Área Cliente →
+            </Link>
+          </div>
+        </div>
       </section>
+
+      {section === 'marketplace' ? (
+        <AdminMarketplacePanel
+          initialSettings={initialMarketplaceSettings}
+          initialUsers={users}
+          initialOrders={initialOrders}
+          initialProducts={products}
+          onNotify={notify}
+          onProductsChanged={setProducts}
+          onUsersChanged={setUsers}
+        />
+      ) : section === 'users' ? (
+        <AdminUsersPanel
+          initialUsers={users}
+          currentUserId={currentUserId}
+          onNotify={notify}
+        />
+      ) : (
+        <>
 
       {/* KPI Bento Strip */}
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-5">
@@ -669,6 +772,8 @@ export function AdminDashboard({
           ))
         )}
       </section>
+        </>
+      )}
 
       {/* Create / Edit Floating iOS Glass Modal */}
       <AnimatePresence>

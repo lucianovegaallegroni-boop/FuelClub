@@ -145,5 +145,5 @@ Cualquier gimnasio, blog o entrenador en Panamá podrá pegar 2 líneas en su we
 ## 7. Decisiones Confirmadas
 1. **Nombre final:** **FUEL CLUB** (ver identidad completa en [BRAND.md](./BRAND.md)).
 2. **Mercado:** Panamá (USD `$`, Yappy, ACH, WhatsApp, envíos Ciudad de Panamá e Interior).
-3. **Stack confirmado:** Monorepo TypeScript (`apps/web` en Next.js + Tailwind, `packages/widget` Web Component con Vite + Shadow DOM, `packages/shared` tipos y catálogo).
-4. **Datos MVP:** Datos de prueba quemados en `packages/shared` listos para migrar luego a PostgreSQL/Supabase.
+3. **Stack confirmado:** Monorepo TypeScript (`apps/web` en Next.js + Tailwind, `packages/widget` Web Component con Vite + Shadow DOM, `packages/shared` tipos y catálogo) + **Supabase** (`https://lpdkcfjtbngczkfeibfd.supabase.co`).
+4. **Modelo Marketplace Multi-Vendedor con Comisión Editable:** Además del catálogo propio de FUEL CLUB, **vendedores verificados** pueden subir y vender sus propios productos en la plataforma pagando una **comisión editable por vendedor** a FUEL CLUB (con aprobación previa de productos para garantizar autenticidad, split automático de saldo retenido vs disponible, y opciones logísticas configurables desde el Admin: despacho directo del vendedor y/o fulfillment desde Hub FUEL CLUB). Ver detalle completo en [USUARIOS_Y_ROLES.md](./USUARIOS_Y_ROLES.md).

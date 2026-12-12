@@ -1,26 +1,43 @@
 import { redirect } from 'next/navigation';
-import { getAdminSession } from '@/lib/auth';
+import { getRoleHomePath } from '@fuel-club/shared';
+import { getCurrentUser } from '@/lib/auth';
 import { getAllProducts } from '@/lib/catalog-store';
+import { getMarketplaceSettings } from '@/lib/marketplace-store';
+import { getAllOrders, listAllUsers } from '@/lib/users-store';
 import { AdminDashboard } from '@/components/AdminDashboard';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
   title: 'Admin Console — FUEL CLUB Panamá',
-  description: 'Administración de productos del catálogo y combos de FUEL CLUB.',
+  description:
+    'Administración de catálogo, comisiones editables por vendedor, moderación y usuarios/roles.',
 };
 
 export default async function AdminPage() {
-  const session = await getAdminSession();
-  if (!session) {
+  const user = await getCurrentUser();
+  if (!user) {
     redirect('/login');
   }
+  if (user.role !== 'admin') {
+    redirect(getRoleHomePath(user.role));
+  }
 
-  const products = getAllProducts();
+  const [products, users, orders, marketplaceSettings] = await Promise.all([
+    Promise.resolve(getAllProducts({ includeUnapproved: true })),
+    listAllUsers(),
+    getAllOrders(),
+    getMarketplaceSettings(),
+  ]);
+
   return (
     <AdminDashboard
       initialProducts={products}
-      adminEmail={session.email}
+      initialUsers={users}
+      initialOrders={orders}
+      initialMarketplaceSettings={marketplaceSettings}
+      adminEmail={user.email}
+      currentUserId={user.id}
     />
   );
 }

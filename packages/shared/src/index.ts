@@ -2,7 +2,72 @@ export * from './types';
 export * from './data';
 export * from './artwork';
 
-import type { CatalogFilter, Product } from './types';
+import type {
+  CatalogFilter,
+  FulfillmentMode,
+  Product,
+  UserRole,
+} from './types';
+
+export const FULFILLMENT_LABELS: Record<
+  FulfillmentMode,
+  { label: string; short: string; description: string }
+> = {
+  direct: {
+    label: 'Despacho directo por vendedor',
+    short: 'Directo',
+    description:
+      'El vendedor despacha directo al cliente en Panamá (motorizado o Uno Express).',
+  },
+  fulfillment: {
+    label: 'Hub FUEL CLUB (Fulfillment)',
+    short: 'Hub FUEL CLUB',
+    description:
+      'Stock almacenado en San Francisco, PTY; FUEL CLUB empaca y entrega.',
+  },
+  both: {
+    label: 'Ambas modalidades (Híbrido)',
+    short: 'Ambas opciones',
+    description:
+      'Permite despacho directo del vendedor y entregas desde Hub FUEL CLUB.',
+  },
+};
+
+export const ROLE_META: Record<
+  UserRole,
+  {
+    label: string;
+    shortLabel: string;
+    homePath: string;
+    description: string;
+  }
+> = {
+  admin: {
+    label: 'Administrador',
+    shortLabel: 'Admin',
+    homePath: '/admin',
+    description:
+      'Control total de catálogo, comisiones por vendedor, aprobación de productos, logística y usuarios.',
+  },
+  vendedor: {
+    label: 'Vendedor Marketplace',
+    shortLabel: 'Vendedor',
+    homePath: '/vendedor',
+    description:
+      'Publica y vende tus propios productos en FUEL CLUB, controla stock y revisa tus ventas netas.',
+  },
+  cliente: {
+    label: 'Cliente',
+    shortLabel: 'Mi Cuenta',
+    homePath: '/cuenta',
+    description:
+      'Perfil fitness, recomendaciones personalizadas, favoritos e historial de pedidos.',
+  },
+};
+
+export function getRoleHomePath(role: UserRole): string {
+  return ROLE_META[role]?.homePath || '/cuenta';
+}
 
 export function filterProducts(
   products: Product[],

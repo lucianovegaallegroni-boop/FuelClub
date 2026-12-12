@@ -142,7 +142,7 @@ export function HomeHubClient({
               </div>
               <div className="mt-3 overflow-hidden rounded-2xl border border-white/10 bg-black/50">
                 <img
-                  src="/api/v1/artwork/creatina-micronizada-300g"
+                  src="/images/products/creatina-micronizada-300g.jpg"
                   alt="Micronized Creatine 100%"
                   className="aspect-[15/12] w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />

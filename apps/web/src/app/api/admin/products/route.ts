@@ -12,7 +12,9 @@ export async function GET(): Promise<NextResponse> {
     return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   }
 
-  return NextResponse.json({ products: getAllProducts() });
+  return NextResponse.json({
+    products: getAllProducts({ includeUnapproved: true }),
+  });
 }
 
 export async function POST(request: NextRequest): Promise<NextResponse> {

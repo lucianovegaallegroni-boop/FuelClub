@@ -1,19 +1,28 @@
 import { redirect } from 'next/navigation';
-import { DEMO_ADMIN, getAdminSession } from '@/lib/auth';
+import { getRoleHomePath } from '@fuel-club/shared';
+import { getCurrentUser } from '@/lib/auth';
+import { DEMO_ACCOUNTS } from '@/lib/users-store';
+import { isSupabaseConfigured, SUPABASE_URL } from '@/lib/supabase/config';
 import { LoginView } from '@/components/LoginView';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Admin Login — FUEL CLUB Panamá',
-  description: 'Acceso al panel administrativo de FUEL CLUB Panamá.',
+  title: 'Acceso & Registro — FUEL CLUB Panamá',
+  description: 'Inicia sesión o crea tu cuenta en FUEL CLUB Panamá.',
 };
 
 export default async function LoginPage() {
-  const session = await getAdminSession();
-  if (session) {
-    redirect('/admin');
+  const user = await getCurrentUser();
+  if (user) {
+    redirect(getRoleHomePath(user.role));
   }
 
-  return <LoginView demoEmail={DEMO_ADMIN.email} />;
+  return (
+    <LoginView
+      supabaseConfigured={isSupabaseConfigured()}
+      supabaseUrl={SUPABASE_URL}
+      demoAccounts={DEMO_ACCOUNTS}
+    />
+  );
 }

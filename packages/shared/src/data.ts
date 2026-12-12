@@ -100,7 +100,7 @@ export const MOCK_PRODUCTS: Product[] = [
     featured: true,
     visualStyle: 'creatine-jar',
     accentColor: '#C8FF00',
-    imageUrl: '/api/v1/artwork/creatina-micronizada-300g',
+    imageUrl: '/images/products/creatina-micronizada-300g.jpg',
     variants: [
       { id: 'unflavored-300', label: 'Sin Sabor · 300g', inStock: true },
       { id: 'unflavored-600', label: 'Sin Sabor · 600g', inStock: true },
@@ -133,7 +133,7 @@ export const MOCK_PRODUCTS: Product[] = [
     featured: true,
     visualStyle: 'protein-tub',
     accentColor: '#FF4D00',
-    imageUrl: '/api/v1/artwork/gold-standard-whey-2lb',
+    imageUrl: '/images/products/gold-standard-whey-2lb.jpg',
     variants: [
       { id: 'double-choc', label: 'Double Rich Chocolate', inStock: true },
       { id: 'vanilla-ice', label: 'Vanilla Ice Cream', inStock: true },
@@ -167,7 +167,7 @@ export const MOCK_PRODUCTS: Product[] = [
     featured: true,
     visualStyle: 'protein-tub',
     accentColor: '#38BDF8',
-    imageUrl: '/api/v1/artwork/iso100-hydrolyzed-whey',
+    imageUrl: '/images/products/iso100-hydrolyzed-whey.jpg',
     variants: [
       { id: 'fruity-pebbles', label: 'Fruity Pebbles', inStock: true },
       { id: 'gourmet-choc', label: 'Gourmet Chocolate', inStock: true },
@@ -201,7 +201,7 @@ export const MOCK_PRODUCTS: Product[] = [
     featured: true,
     visualStyle: 'preworkout-tub',
     accentColor: '#C8FF00',
-    imageUrl: '/api/v1/artwork/legend-pre-workout',
+    imageUrl: '/images/products/legend-pre-workout.jpg',
     variants: [
       { id: 'blue-rasp', label: 'Blue Raspberry', inStock: true },
       { id: 'sour-watermelon', label: 'Sour Watermelon', inStock: true },
@@ -234,7 +234,7 @@ export const MOCK_PRODUCTS: Product[] = [
     featured: false,
     visualStyle: 'electrolytes-tub',
     accentColor: '#22D3EE',
-    imageUrl: '/api/v1/artwork/hydra-electrolytes-pty',
+    imageUrl: '/images/products/hydra-electrolytes-pty.jpg',
     variants: [
       { id: 'citrus-salt', label: 'Citrus Lime', inStock: true },
       { id: 'watermelon', label: 'Watermelon Salt', inStock: true },
@@ -266,7 +266,7 @@ export const MOCK_PRODUCTS: Product[] = [
     featured: false,
     visualStyle: 'capsules-bottle',
     accentColor: '#FACC15',
-    imageUrl: '/api/v1/artwork/omega3-triple-strength',
+    imageUrl: '/images/products/omega3-triple-strength.jpg',
     variants: [{ id: '90-caps', label: 'Frasco 90 Softgels', inStock: true }],
     specs: [
       { label: 'EPA', value: '500 mg' },
@@ -296,7 +296,7 @@ export const MOCK_PRODUCTS: Product[] = [
     featured: true,
     visualStyle: 'shaker',
     accentColor: '#C8FF00',
-    imageUrl: '/api/v1/artwork/fuel-club-matte-shaker',
+    imageUrl: '/images/products/fuel-club-matte-shaker.jpg',
     variants: [
       { id: 'carbon-volt', label: 'Carbon / Volt Logo', inStock: true },
       { id: 'all-black', label: 'Triple Black', inStock: true },
@@ -329,7 +329,7 @@ export const MOCK_PRODUCTS: Product[] = [
     featured: false,
     visualStyle: 'straps',
     accentColor: '#FF4D00',
-    imageUrl: '/api/v1/artwork/pro-cotton-lifting-straps',
+    imageUrl: '/images/products/pro-cotton-lifting-straps.jpg',
     variants: [
       { id: 'black-volt', label: 'Negro / Acento Volt', inStock: true },
       { id: 'charcoal', label: 'Gris Asfalto', inStock: true },
@@ -361,7 +361,7 @@ export const MOCK_PRODUCTS: Product[] = [
     featured: false,
     visualStyle: 'bands',
     accentColor: '#A855F7',
-    imageUrl: '/api/v1/artwork/fabric-resistance-bands-set',
+    imageUrl: '/images/products/fabric-resistance-bands-set.jpg',
     variants: [{ id: 'monochrome-set', label: 'Monochrome Pack (x3)', inStock: true }],
     specs: [
       { label: 'Niveles', value: 'Light · Medium · Heavy' },
@@ -391,7 +391,7 @@ export const MOCK_PRODUCTS: Product[] = [
     featured: false,
     visualStyle: 'duffel',
     accentColor: '#C8FF00',
-    imageUrl: '/api/v1/artwork/street-gym-duffel-35l',
+    imageUrl: '/images/products/street-gym-duffel-35l.jpg',
     variants: [{ id: 'matte-carbon', label: 'Matte Carbon 35L', inStock: true }],
     specs: [
       { label: 'Capacidad', value: '35 Litros' },
@@ -422,7 +422,7 @@ export const MOCK_PRODUCTS: Product[] = [
     featured: true,
     visualStyle: 'combo-box',
     accentColor: '#C8FF00',
-    imageUrl: '/api/v1/artwork/starter-fuel-pack',
+    imageUrl: '/images/products/starter-fuel-pack.jpg',
     variants: [{ id: 'starter-std', label: 'Creatina 300g + Shaker Carbon', inStock: true }],
     specs: [
       { label: 'Incluye 1', value: 'Micronized Creatine 300g' },
@@ -453,7 +453,7 @@ export const MOCK_PRODUCTS: Product[] = [
     featured: true,
     visualStyle: 'combo-box',
     accentColor: '#FF4D00',
-    imageUrl: '/api/v1/artwork/strength-grind-pack',
+    imageUrl: '/images/products/strength-grind-pack.jpg',
     variants: [
       { id: 'pack-choc', label: 'Whey Chocolate + Creatina + Straps', inStock: true },
       { id: 'pack-van', label: 'Whey Vainilla + Creatina + Straps', inStock: true },
@@ -487,7 +487,7 @@ export const MOCK_PRODUCTS: Product[] = [
     featured: true,
     visualStyle: 'combo-box',
     accentColor: '#38BDF8',
-    imageUrl: '/api/v1/artwork/shred-cut-pack',
+    imageUrl: '/images/products/shred-cut-pack.jpg',
     variants: [
       { id: 'shred-choc', label: 'ISO100 Chocolate + Citrus Lime + Bands', inStock: true },
       { id: 'shred-fruity', label: 'ISO100 Fruity Pebbles + Watermelon + Bands', inStock: true },
@@ -521,7 +521,7 @@ export const MOCK_PRODUCTS: Product[] = [
     featured: true,
     visualStyle: 'combo-box',
     accentColor: '#C8FF00',
-    imageUrl: '/api/v1/artwork/all-day-athlete-kit',
+    imageUrl: '/images/products/all-day-athlete-kit.jpg',
     variants: [
       { id: 'kit-blue', label: 'Duffel Carbon + Pre Blue Rasp + Shaker', inStock: true },
       { id: 'kit-melon', label: 'Duffel Carbon + Pre Watermelon + Shaker', inStock: true },
